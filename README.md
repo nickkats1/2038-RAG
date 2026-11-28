@@ -19,7 +19,7 @@ Lots of people learn RAG incorrectly and/or over-complicate it. The best way to 
 
 1. Use a document which you know very well and is not public and put it into a chat model.
 2. When the document is in the chat model, start asking questions you know the answer to from the document.
-3. See who much is made up.
+3. See how much is made up.
 
 This is why RAG is so crucial.
 
