@@ -1,12 +1,12 @@
 from collections import Counter
+from collections.abc import Callable
 
 import networkx as nx
-from langchain_core.documents import Document
-from langchain_openai import ChatOpenAI
 
-from src.retrievers.bm25 import tokenize
+from src.data_utils import Document
 from src.graph.extraction import Triple, extract_triples
 from src.graph.resolution import EntityResolver
+from src.retrievers.bm25 import tokenize
 
 
 def _contains_run(terms: list[str], run: list[str]) -> bool:
@@ -21,7 +21,7 @@ def _contains_run(terms: list[str], run: list[str]) -> bool:
 class GraphRetriever:
     def __init__(
         self,
-        llm: ChatOpenAI,
+        llm: Callable[[str], str],
         hops: int = 3,
         resolver: EntityResolver | None = None,
     ) -> None:

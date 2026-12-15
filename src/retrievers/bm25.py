@@ -8,7 +8,8 @@ _WORD = re.compile(r"[a-z0-9]+")
 
 
 def tokenize(text: str) -> list[str]:
-    return [word for word in _WORD.findall(text.lower()) if word not in ENGLISH_STOP_WORDS]
+    words = _WORD.findall(text.lower())
+    return [word for word in words if word not in ENGLISH_STOP_WORDS]
 
 
 class Bm25Retriever:

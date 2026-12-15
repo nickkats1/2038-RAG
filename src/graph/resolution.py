@@ -13,14 +13,6 @@ class EntityResolver:
         model_name: str = DEFAULT_BI_ENCODER,
         embed: Callable[[list[str], str], np.ndarray] = embed_texts,
     ) -> None:
-        """Start with no known entities.
-
-        Args:
-            threshold: cosine similarity at or above which a mention joins an
-                existing key.
-            model_name: bi-encoder used to compare mentions.
-            embed: encoder to compare mentions with.
-        """
         self.threshold = threshold
         self.model_name = model_name
         self.embed = embed

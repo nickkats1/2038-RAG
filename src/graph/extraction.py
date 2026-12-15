@@ -1,7 +1,7 @@
 import json
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
-from langchain_openai import ChatOpenAI
 
 from src.prompts import TRIPLE_PROMPT
 
@@ -47,6 +47,5 @@ def parse_triples(reply: str) -> list[Triple]:
     return [triple for triple in map(_to_triple, entries) if triple is not None]
 
 
-def extract_triples(text: str, llm: ChatOpenAI) -> list[Triple]:
-    reply = llm.invoke(TRIPLE_PROMPT.format(text=text))
-    return parse_triples(reply.text)
+def extract_triples(text: str, llm: Callable[[str], str]) -> list[Triple]:
+    return parse_triples(llm(TRIPLE_PROMPT.format(text=text)))
