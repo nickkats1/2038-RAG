@@ -1,13 +1,12 @@
 import torch
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
-model_name = "meta-llama/Llama-3.1-8B-Instruct"  # or "meta-llama/Llama-3.2-1B-Instruct" to fit on GPU
+model_name = "meta-llama/Llama-3.1-8B-Instruct" 
 tokenizer = AutoTokenizer.from_pretrained(model_name)
 model = AutoModelForCausalLM.from_pretrained(
     model_name,
     dtype=torch.bfloat16,
-    device_map="auto",
-    max_memory={0: "1.2GiB", "cpu": "16GiB"},  # leave ~2.4 GiB free for KV cache
+    device_map="auto"
 )
 
 SYSTEM_PROMPT = (
