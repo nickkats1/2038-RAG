@@ -30,7 +30,6 @@ This is why RAG is so crucial.
 - Sparse (BM25)
 - Hybrid (Dense + BM25)
 - Graph Rag
-- Agentic RAG
 
 
 
